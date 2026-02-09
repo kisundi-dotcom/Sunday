@@ -1,0 +1,176 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.container {
+    background: white;
+    width: 100%;
+    max-width: 460px;
+    padding: 40px 35px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+}
+
+.title {
+    font-size: 28px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 35px;
+    color: #2c3e50;
+}
+
+.user-details {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.input-box {
+    position: relative;
+}
+
+.details {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: #34495e;
+    font-size: 15px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="password"] {
+    width: 100%;
+    padding: 14px 16px;
+    border: 2px solid #dfe6e9;
+    border-radius: 10px;
+    font-size: 16px;
+    transition: all 0.25s ease;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="tel"]:focus,
+input[type="password"]:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.15);
+}
+
+.btn {
+    width: 100%;
+    padding: 15px;
+    background: #667eea;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 12px;
+}
+
+.btn:hover {
+    background: #5a67d8;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.35);
+}
+
+.button-box {
+    margin-top: 10px;
+}
+
+/* Optional: make form look nicer on very small screens */
+@media (max-width: 400px) {
+    .container {
+        padding: 30px 20px;
+    }
+    .title {
+        font-size: 24px;
+    }
+/* ── Password field wrapper ─────────────────────────────────────── */
+.password-box .password-wrapper {
+    position: relative;          /* So we can position the eye inside the field */
+}
+
+.password-box input {
+    padding-right: 48px;         /* Make space on the right for the eye icon */
+}
+
+.toggle-icon {
+    position: absolute;
+    top: 50%;
+    right: 16px;
+    transform: translateY(-50%);
+    font-size: 20px;
+    color: #7f8c8d;
+    cursor: pointer;
+    user-select: none;           /* Prevents text selection when clicking */
+    transition: color 0.2s ease;
+}
+
+.toggle-icon:hover {
+    color: #667eea;              /* Matches your button color */
+}
+
+/* Optional: make icon look disabled/inactive when field is empty (beginner bonus) */
+.password-box input:placeholder-shown + .toggle-icon {
+    color: #bdc3c7;
+}
+/* ── Terms & Conditions checkbox ────────────────────────────────────── */
+.terms-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 20px 0 25px 0;
+    font-size: 15px;
+    color: #34495e;
+}
+
+.terms-box input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    accent-color: #667eea;          /* Changes checkbox color to match theme */
+    cursor: pointer;
+}
+
+.terms-box label {
+    cursor: pointer;
+    user-select: none;
+}
+
+.terms-box a {
+    color: #667eea;
+    text-decoration: underline;
+    font-weight: 500;
+}
+
+.terms-box a:hover {
+    color: #5a67d8;
+}
+
+/* Disabled button style */
+.btn:disabled {
+    background: #a0a0c0;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.btn:disabled:hover {
+    background: #a0a0c0;
+}

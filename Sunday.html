@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Font Awesome (we still need it for the eye icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="container">
+        <div class="title">Registration</div>
+
+        <form action="#" method="post" class="user-details" id="registrationForm">
+            <div class="input-box">
+                <span class="details">Full Name</span>
+                <input type="text" name="fullname" placeholder="Enter your name" required>
+            </div>
+
+            <div class="input-box">
+                <span class="details">Email</span>
+                <input type="email" name="email" placeholder="Enter your email" required>
+            </div>
+
+            <div class="input-box">
+                <span class="details">Phone Number</span>
+                <input type="tel" name="phone" placeholder="Enter your phone number" required>
+            </div>
+
+            <div class="input-box password-box">
+                <span class="details">Password</span>
+                <div class="password-wrapper">
+                    <input type="password" name="password" id="password" placeholder="Enter your password" required>
+                    <i class="fa-solid fa-eye-slash toggle-icon" id="togglePassword"></i>
+                </div>
+            </div>
+
+            <div class="input-box password-box">
+                <span class="details">Confirm Password</span>
+                <div class="password-wrapper">
+                    <input type="password" name="confirm_password" id="confirmPassword" placeholder="Confirm your password" required>
+                    <i class="fa-solid fa-eye-slash toggle-icon" id="toggleConfirmPassword"></i>
+                </div>
+            </div>
+
+            <!-- New: Terms & Conditions Checkbox -->
+            <div class="terms-box">
+                <input type="checkbox" id="agreeTerms" name="agree_terms" required>
+                <label for="agreeTerms">
+                    I agree to the 
+                    <a href="#" target="_blank" rel="noopener noreferrer">Terms and Conditions</a>
+                    and 
+                    <a href="#" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
+                </label>
+            </div>
+
+            <div class="button-box">
+                <input type="submit" value="Register" class="btn" id="submitBtn" disabled>
+            </div>
+        </form>
+    </div>
+
+    <!-- JavaScript: eye toggles + enable/disable submit button -->
+    <script>
+        // ── Password eye toggle (same as before) ────────────────────────────────
+        function setupPasswordToggle(inputId, iconId) {
+            const input = document.getElementById(inputId);
+            const icon  = document.getElementById(iconId);
+
+            icon.addEventListener('click', function () {
+                const type = input.type === 'password' ? 'text' : 'password';
+                input.type = type;
+                this.classList.toggle('fa-eye');
+                this.classList.toggle('fa-eye-slash');
+            });
+        }
+
+        setupPasswordToggle('password', 'togglePassword');
+        setupPasswordToggle('confirmPassword', 'toggleConfirmPassword');
+
+        // ── Enable submit button only when checkbox is checked ──────────────────
+        const agreeCheckbox = document.getElementById('agreeTerms');
+        const submitButton  = document.getElementById('submitBtn');
+
+        agreeCheckbox.addEventListener('change', function() {
+            submitButton.disabled = !this.checked;
+        });
+
+        // Optional: trigger once on load (in case browser remembers checked state)
+        submitButton.disabled = !agreeCheckbox.checked;
+    </script>
+
+</body>
+</html>
